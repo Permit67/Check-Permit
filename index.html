@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +8,7 @@
     <!-- FontAwesome আইকন -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* কাস্টম পাসওয়ার্ড মডাল স্টাইল */
+        /* কাস্টম পাসওয়ার্ড মডাল স্টাইল */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -76,7 +75,7 @@
 
     <!-- মেইন কন্টেইনার -->
     <div class="main-container">
-        <!-- ফ্লোটিং ওয়ার্ল্ড ম্যাপ ইমেজ -->
+        <!-- ফ্লোটিং ওয়ার্ল্ড ম্যাপ ইমেজ -->
         <div class="map-container">
             <img alt="Floating Image" src="https://worldwide2.github.io/CHECKPERMIT/MP.png" class="world-map">
         </div>
@@ -85,8 +84,8 @@
 
         <!-- পতাকার গ্রিড -->
         <div class="flag-grid">
-            <!-- Portugal -->
-            <div class="flag-card" onclick="openModal()"><img alt="Portugal Flag" src="https://worldwide2.github.io/CHECKPERMIT/8.png"></div>
+            <!-- পর্তুগাল পতাকা: ক্লিক করলে কাস্টম পাসওয়ার্ড বক্স আসবে -->
+            <div class="flag-card" onclick="openModal('portugal')"><img alt="Portugal Flag" src="https://worldwide2.github.io/CHECKPERMIT/8.png"></div>
 
             <!-- অন্যান্য দেশের পতাকা -->
             <div class="flag-card" onclick="otherCountry()"><img alt="USA Flag" src="https://worldwide2.github.io/CHECKPERMIT/3.png"></div>
@@ -96,10 +95,8 @@
             <div class="flag-card" onclick="otherCountry()"><img alt="italy Flag" src="https://worldwide2.github.io/CHECKPERMIT/italy.png"></div>
             <div class="flag-card" onclick="otherCountry()"><img alt="moldo Flag" src="https://worldwide2.github.io/CHECKPERMIT/ml8.png"></div>
             <div class="flag-card" onclick="otherCountry()"><img alt="RUSS Flag" src="https://worldwide2.github.io/CHECKPERMIT/R4.png"></div>
-
-            <!-- Australia: নতুন Password Function -->
-            <div class="flag-card" onclick="openAustraliaModal()"><img alt="Australia Flag" src="https://worldwide2.github.io/CHECKPERMIT/1.png"></div>
-
+            <!-- অস্ট্রেলিয়া পতাকা: ক্লিক করলে কাস্টম পাসওয়ার্ড বক্স আসবে -->
+            <div class="flag-card" onclick="openModal('australia')"><img alt="Australia Flag" src="https://worldwide2.github.io/CHECKPERMIT/1.png"></div>
             <div class="flag-card" onclick="otherCountry()"><img alt="SPAIN Flag" src="https://worldwide2.github.io/CHECKPERMIT/s2.png"></div>
             <div class="flag-card" onclick="otherCountry()"><img alt="Serbia Flag" src="https://worldwide2.github.io/CHECKPERMIT/17.png"></div>
             <div class="flag-card" onclick="otherCountry()"><img alt="UK Flag" src="https://worldwide2.github.io/CHECKPERMIT/14.png"></div>
@@ -132,10 +129,11 @@
         </div>
     </div>
 
-    <!-- Portugal Password Modal -->
+    <!-- পাসওয়ার্ড ইনপুট দেওয়ার গোপন বক্স (Modal) -->
     <div class="modal-overlay" id="passwordModal">
         <div class="modal-box">
-            <h3>Enter Secret Code for Portugal</h3>
+            <h3 id="modalTitle">Enter Secret Code</h3>
+            <!-- type="password" দেওয়ার কারণে লেখাগুলো হাইড বা ডট হয়ে থাকবে -->
             <input type="password" id="pinInput" placeholder="Enter Code">
             <div class="modal-buttons">
                 <button class="btn-submit" onclick="verifyPin()">Submit</button>
@@ -144,54 +142,43 @@
         </div>
     </div>
 
-    <!-- Australia Password Modal -->
-    <div class="modal-overlay" id="australiaModal">
-        <div class="modal-box">
-            <h3>Enter Secret Code for Australia</h3>
-            <input type="password" id="australiaPin" placeholder="Enter Code">
-            <div class="modal-buttons">
-                <button class="btn-submit" onclick="verifyAustraliaPin()">Submit</button>
-                <button class="btn-cancel" onclick="closeAustraliaModal()">Cancel</button>
-            </div>
-        </div>
-    </div>
-
     <script>
-        function openModal() {
+        let selectedCountry = '';
+
+        const countryConfig = {
+            portugal: {
+                label: 'Portugal',
+                code: 'RR66',
+                file: 'UJJOL AHMED.pdf'
+            },
+            australia: {
+                label: 'Australia',
+                code: 'A26CC',
+                file: 'MD SAHIN.pdf'
+            }
+        };
+
+        function openModal(country) {
+            selectedCountry = country;
+            const cfg = countryConfig[country];
+            document.getElementById('modalTitle').textContent = `Enter Secret Code for ${cfg.label}`;
             document.getElementById('passwordModal').style.display = 'flex';
-            document.getElementById('pinInput').value = '';
+            document.getElementById('pinInput').value = ''; // বক্স খালি করা
+            document.getElementById('pinInput').focus();
         }
 
         function closeModal() {
             document.getElementById('passwordModal').style.display = 'none';
+            selectedCountry = '';
         }
 
         function verifyPin() {
-            let pass = document.getElementById('pinInput').value;
-            if (pass === "RR66") {
+            const pass = document.getElementById('pinInput').value.trim();
+            const cfg = countryConfig[selectedCountry];
+            if (cfg && pass === cfg.code) {
+                const targetFile = cfg.file;
                 closeModal();
-                window.open('UJJOL%20AHMED.pdf', '_blank');
-            } else {
-                alert("Wrong Code! Access Denied.");
-            }
-        }
-
-        // Australia Password Functions
-        function openAustraliaModal() {
-            document.getElementById('australiaModal').style.display = 'flex';
-            document.getElementById('australiaPin').value = '';
-        }
-
-        function closeAustraliaModal() {
-            document.getElementById('australiaModal').style.display = 'none';
-        }
-
-        function verifyAustraliaPin() {
-            let pass = document.getElementById('australiaPin').value;
-
-            if (pass === "A26CC") {
-                closeAustraliaModal();
-                window.open('/MD%20SAHIN.pdf', '_blank');
+                window.open(targetFile, '_blank');
             } else {
                 alert("Wrong Code! Access Denied.");
             }
