@@ -85,7 +85,7 @@
 
         <!-- পতাকার গ্রিড -->
         <div class="flag-grid">
-            <!-- পর্তুগাল পতাকা: ক্লিক করলে কাস্টম পাসওয়ার্ড বক্স আসবে -->
+            <!-- Portugal -->
             <div class="flag-card" onclick="openModal()"><img alt="Portugal Flag" src="https://worldwide2.github.io/CHECKPERMIT/8.png"></div>
 
             <!-- অন্যান্য দেশের পতাকা -->
@@ -97,7 +97,7 @@
             <div class="flag-card" onclick="otherCountry()"><img alt="moldo Flag" src="https://worldwide2.github.io/CHECKPERMIT/ml8.png"></div>
             <div class="flag-card" onclick="otherCountry()"><img alt="RUSS Flag" src="https://worldwide2.github.io/CHECKPERMIT/R4.png"></div>
 
-            <!-- Australia: Password দিয়ে PDF Open হবে -->
+            <!-- Australia: নতুন Password Function -->
             <div class="flag-card" onclick="openAustraliaModal()"><img alt="Australia Flag" src="https://worldwide2.github.io/CHECKPERMIT/1.png"></div>
 
             <div class="flag-card" onclick="otherCountry()"><img alt="SPAIN Flag" src="https://worldwide2.github.io/CHECKPERMIT/s2.png"></div>
@@ -159,7 +159,7 @@
     <script>
         function openModal() {
             document.getElementById('passwordModal').style.display = 'flex';
-            document.getElementById('pinInput').value = ''; // বক্স খালি করা
+            document.getElementById('pinInput').value = '';
         }
 
         function closeModal() {
@@ -176,7 +176,7 @@
             }
         }
 
-        // Australia PDF Password Functions
+        // Australia Password Functions
         function openAustraliaModal() {
             document.getElementById('australiaModal').style.display = 'flex';
             document.getElementById('australiaPin').value = '';
@@ -191,7 +191,7 @@
 
             if (pass === "A26CC") {
                 closeAustraliaModal();
-                window.open('MD%20SAHIN.pdf', '_blank');
+                window.open('/MD%20SAHIN.pdf', '_blank');
             } else {
                 alert("Wrong Code! Access Denied.");
             }
