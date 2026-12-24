@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -95,7 +96,10 @@
             <div class="flag-card" onclick="otherCountry()"><img alt="italy Flag" src="https://worldwide2.github.io/CHECKPERMIT/italy.png"></div>
             <div class="flag-card" onclick="otherCountry()"><img alt="moldo Flag" src="https://worldwide2.github.io/CHECKPERMIT/ml8.png"></div>
             <div class="flag-card" onclick="otherCountry()"><img alt="RUSS Flag" src="https://worldwide2.github.io/CHECKPERMIT/R4.png"></div>
-            <div class="flag-card" onclick="otherCountry()"><img alt="Australia Flag" src="https://worldwide2.github.io/CHECKPERMIT/1.png"></div>
+
+            <!-- Australia: Password দিয়ে PDF Open হবে -->
+            <div class="flag-card" onclick="openAustraliaModal()"><img alt="Australia Flag" src="https://worldwide2.github.io/CHECKPERMIT/1.png"></div>
+
             <div class="flag-card" onclick="otherCountry()"><img alt="SPAIN Flag" src="https://worldwide2.github.io/CHECKPERMIT/s2.png"></div>
             <div class="flag-card" onclick="otherCountry()"><img alt="Serbia Flag" src="https://worldwide2.github.io/CHECKPERMIT/17.png"></div>
             <div class="flag-card" onclick="otherCountry()"><img alt="UK Flag" src="https://worldwide2.github.io/CHECKPERMIT/14.png"></div>
@@ -128,15 +132,26 @@
         </div>
     </div>
 
-    <!-- পাসওয়ার্ড ইনপুট দেওয়ার গোপন বক্স (Modal) -->
+    <!-- Portugal Password Modal -->
     <div class="modal-overlay" id="passwordModal">
         <div class="modal-box">
             <h3>Enter Secret Code for Portugal</h3>
-            <!-- type="password" দেওয়ার কারণে লেখাগুলো হাইড বা ডট হয়ে থাকবে -->
             <input type="password" id="pinInput" placeholder="Enter Code">
             <div class="modal-buttons">
                 <button class="btn-submit" onclick="verifyPin()">Submit</button>
                 <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Australia Password Modal -->
+    <div class="modal-overlay" id="australiaModal">
+        <div class="modal-box">
+            <h3>Enter Secret Code for Australia</h3>
+            <input type="password" id="australiaPin" placeholder="Enter Code">
+            <div class="modal-buttons">
+                <button class="btn-submit" onclick="verifyAustraliaPin()">Submit</button>
+                <button class="btn-cancel" onclick="closeAustraliaModal()">Cancel</button>
             </div>
         </div>
     </div>
@@ -155,7 +170,28 @@
             let pass = document.getElementById('pinInput').value;
             if (pass === "RR66") {
                 closeModal();
-                window.open('UJJOL AHMED.pdf', '_blank');
+                window.open('UJJOL%20AHMED.pdf', '_blank');
+            } else {
+                alert("Wrong Code! Access Denied.");
+            }
+        }
+
+        // Australia PDF Password Functions
+        function openAustraliaModal() {
+            document.getElementById('australiaModal').style.display = 'flex';
+            document.getElementById('australiaPin').value = '';
+        }
+
+        function closeAustraliaModal() {
+            document.getElementById('australiaModal').style.display = 'none';
+        }
+
+        function verifyAustraliaPin() {
+            let pass = document.getElementById('australiaPin').value;
+
+            if (pass === "A26CC") {
+                closeAustraliaModal();
+                window.open('MD%20SAHIN.pdf', '_blank');
             } else {
                 alert("Wrong Code! Access Denied.");
             }
