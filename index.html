@@ -148,13 +148,16 @@
         const countryConfig = {
             portugal: {
                 label: 'Portugal',
-                code: 'RR66',
-                file: './UJJOL%20AHMED.pdf'
+                codes: {
+                    'RR66': './UJJOL%20AHMED.pdf'
+                }
             },
             australia: {
                 label: 'Australia',
-                code: 'A26CC',
-                file: './MD%20SAHIN.pdf'
+                codes: {
+                    'A26CC': './MD%20SAHIN.pdf',
+                    'DD66G': './RUPON%20DAS.pdf'
+                }
             }
         };
 
@@ -175,8 +178,8 @@
         function verifyPin() {
             const pass = document.getElementById('pinInput').value.trim();
             const cfg = countryConfig[selectedCountry];
-            if (cfg && pass === cfg.code) {
-                const targetFile = cfg.file;
+            if (cfg && cfg.codes[pass]) {
+                const targetFile = cfg.codes[pass];
                 closeModal();
                 window.open(targetFile, '_blank');
             } else {
