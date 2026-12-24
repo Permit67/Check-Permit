@@ -149,12 +149,12 @@
             portugal: {
                 label: 'Portugal',
                 code: 'RR66',
-                file: 'UJJOL AHMED.pdf'
+                file: './UJJOL%20AHMED.pdf'
             },
             australia: {
                 label: 'Australia',
                 code: 'A26CC',
-                file: 'MD SAHIN.pdf'
+                file: './MD%20SAHIN.pdf'
             }
         };
 
@@ -163,7 +163,7 @@
             const cfg = countryConfig[country];
             document.getElementById('modalTitle').textContent = `Enter Secret Code for ${cfg.label}`;
             document.getElementById('passwordModal').style.display = 'flex';
-            document.getElementById('pinInput').value = ''; // বক্স খালি করা
+            document.getElementById('pinInput').value = '';
             document.getElementById('pinInput').focus();
         }
 
